@@ -51,8 +51,7 @@ function scrollBottom(){
     chatMessages.scrollTop=chatMessages.scrollHeight;
 }
 // Always treat backend text as text. Linkify only safe HTTPS URLs.
-function renderAnswer(node,content){
-    node.replaceChildren();
+function appendSafeText(node,content){
     for(const value of String(content).split(/(https:\/\/[^\s<>"']+)/g)){
         try{
             if(!value.startsWith("https://"))throw Error("not a link");
@@ -63,6 +62,38 @@ function renderAnswer(node,content){
             node.append(a);
         }catch{node.append(document.createTextNode(value));}
     }
+}
+// Legacy answers remain readable; V11.1 renders each source as its own card.
+function renderAnswer(node,content){
+    node.replaceChildren();
+    const text=String(content);
+    const sections=text.split(/\n\n(?=(?:\[\d+\]\s+\d{1,4}\/\d{4}\/|Vấn đề nghiên cứu\n|Dữ kiện được nêu \(chưa kiểm chứng\)\n|Dữ kiện cần làm rõ\n|Căn cứ liên quan(?:\n|$)|Kết quả nghiên cứu\n|Phạm vi phản hồi\n|Giới hạn\n))/u);
+    const headings=/^(Vấn đề nghiên cứu|Dữ kiện được nêu \(chưa kiểm chứng\)|Dữ kiện cần làm rõ|Căn cứ liên quan|Kết quả nghiên cứu|Phạm vi phản hồi|Giới hạn)(?:\n|$)/u;
+    if(!text.includes("Căn cứ liên quan\n\n")&&!headings.test(text)){appendSafeText(node,text);return;}
+    const wrap=document.createElement("div");wrap.className="answer-sections";
+    for(const section of sections){
+        if(!section.trim())continue;
+        if(section.startsWith("Căn cứ liên quan\n\n")){
+            const title=document.createElement("h3");title.className="answer-heading";title.textContent="Căn cứ liên quan";wrap.append(title);
+            appendPart(section.slice("Căn cứ liên quan\n\n".length));continue;
+        }
+        appendPart(section);
+    }
+    function appendPart(part){
+        const lines=part.split("\n"),citation=/^\[\d+\]\s+\d{1,4}\/\d{4}\//.test(lines[0]);
+        const heading=headings.test(part);
+        const section=document.createElement("section");section.className=citation?"answer-source":heading&&lines[0]==="Giới hạn"?"answer-warning":"answer-section";
+        if(citation||heading){
+            const title=document.createElement(citation?"h4":"h3");title.className=citation?"answer-source-title":"answer-heading";title.textContent=lines.shift();section.append(title);
+        }
+        for(const line of lines){
+            if(!line.trim())continue;
+            const row=document.createElement("p");row.className=line.startsWith("Vị trí dòng")?"answer-source-meta":line.startsWith("Trạng thái:")?"answer-source-status":"answer-line";
+            appendSafeText(row,line);section.append(row);
+        }
+        wrap.append(section);
+    }
+    node.append(wrap);
 }
 async function copyText(text){
     try{
@@ -174,7 +205,7 @@ async function sendMessage(){
     if(question.length>2000){showFeedback("Câu hỏi không được vượt quá 2000 ký tự.",true);return;}
     setLoading(true);hideWelcome();
     const userMessage=addMessage(question,"user");userInput.value="";updateInput();
-    const loadingMessage=addMessage("Đang tìm kiếm trong nguồn văn bản nghiên cứu…","bot",true);
+    const loadingMessage=addMessage("Đang phân loại câu hỏi và tìm căn cứ…","bot",true);
     try{
         const data=await requestAPI("/api/chat",{
             method:"POST",headers:{"Content-Type":"application/json"},

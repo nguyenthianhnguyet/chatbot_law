@@ -32,7 +32,7 @@
             const result=LAW_DEMO_RESEARCH.answer(question,c.messages);
             c.messages.push({role:"user",content:question},{role:"assistant",content:result.answer});
             records=[c,...records.filter(r=>r._id!==c._id)];persist();
-            return {success:true,conversationId:c._id,title:c.title,answer:result.answer,research_status:result.status,legal_verification:false,usable_for_official_answer:false,date_lookup:result.date_lookup};
+            return {success:true,conversationId:c._id,title:c.title,answer:result.answer,research_status:result.status,analysis:result.analysis,response:result.response,legal_verification:false,usable_for_official_answer:false,date_lookup:result.date_lookup};
         }
         throw Error("Chức năng này không có trong bản demo trực tuyến.");
     }

@@ -217,6 +217,7 @@ function formatNaturalLookup(result){
  return '\n\nKiểm tra phiên bản nghiên cứu: '+result.status+(result.provision_id?' · '+result.provision_id+' · '+result.reference_date:'')+'\n'+(result.candidates||[]).map(x=>x.version_id+' · '+(labels[x.date_status]||x.date_status)).join('\n')+'\nKhông xác định phiên bản có hiệu lực chính thức khi chưa xác minh.';
 }
 
-function answer(question,history=[]){const r=researchAnswer(question,LAW_DEMO_DATA.rows,history);const dateLookup=r.status==="effective_date_unverified"?naturalLookup(r.reference):null;return {...r,answer:r.answer+formatNaturalLookup(dateLookup),date_lookup:dateLookup};}
+const flow=LAW_CHAT_POLICY.createFlow({researchAnswer,resolve});
+function answer(question,history=[]){const r=flow(question,LAW_DEMO_DATA.rows,history);const dateLookup=r.status==="effective_date_unverified"?naturalLookup(r.reference):null;return {...r,answer:r.answer+formatNaturalLookup(dateLookup),date_lookup:dateLookup};}
 globalThis.LAW_DEMO_RESEARCH={answer,ref,resolve,lookup};
 })();
