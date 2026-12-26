@@ -67,9 +67,9 @@ function appendSafeText(node,content){
 function renderAnswer(node,content){
     node.replaceChildren();
     const text=String(content);
-    const sections=text.split(/\n\n(?=(?:\[\d+\]\s+\d{1,4}\/\d{4}\/|Vấn đề nghiên cứu\n|Dữ kiện được nêu \(chưa kiểm chứng\)\n|Dữ kiện cần làm rõ\n|Căn cứ liên quan(?:\n|$)|Kết quả nghiên cứu\n|Phạm vi phản hồi\n|Giới hạn\n))/u);
-    const headings=/^(Vấn đề nghiên cứu|Dữ kiện được nêu \(chưa kiểm chứng\)|Dữ kiện cần làm rõ|Căn cứ liên quan|Kết quả nghiên cứu|Phạm vi phản hồi|Giới hạn)(?:\n|$)/u;
-    if(!text.includes("Căn cứ liên quan\n\n")&&!headings.test(text)){appendSafeText(node,text);return;}
+    const sections=text.split(/\n\n(?=(?:\[\d+\]\s+\d{1,4}\/\d{4}\/|Vấn đề nghiên cứu\n|Dữ kiện được nêu \(chưa kiểm chứng\)\n|Dữ kiện cần làm rõ\n|Căn cứ liên quan(?:\n|$)|Điều \d+(?:, khoản \d+[a-z]?)?(?:, điểm [a-zđ])? — |Hướng tra cứu án lệ[^\n]*\n|Án lệ \d+\/\d{4}\/AL — |Hướng tra cứu \(không phải nguyên văn điều luật\)\n|Kiểm tra logic\n|Kết quả nghiên cứu\n|Phạm vi phản hồi\n|Giới hạn\n))/u);
+    const headings=/^(Vấn đề nghiên cứu|Dữ kiện được nêu \(chưa kiểm chứng\)|Dữ kiện cần làm rõ|Căn cứ liên quan|Hướng tra cứu án lệ[^\n]*|Hướng tra cứu \(không phải nguyên văn điều luật\)|Kiểm tra logic|Kết quả nghiên cứu|Phạm vi phản hồi|Giới hạn)(?:\n|$)/u;
+    if(!text.includes("Căn cứ liên quan\n\n")&&!text.includes("Hướng tra cứu (không phải nguyên văn điều luật)")&&!headings.test(text)){appendSafeText(node,text);return;}
     const wrap=document.createElement("div");wrap.className="answer-sections";
     for(const section of sections){
         if(!section.trim())continue;
@@ -80,7 +80,7 @@ function renderAnswer(node,content){
         appendPart(section);
     }
     function appendPart(part){
-        const lines=part.split("\n"),citation=/^\[\d+\]\s+\d{1,4}\/\d{4}\//.test(lines[0]);
+        const lines=part.split("\n"),citation=/^(?:\[\d+\]\s+\d{1,4}\/\d{4}\/|Điều \d+(?:, khoản \d+[a-z]?)?(?:, điểm [a-zđ])? — |Án lệ \d+\/\d{4}\/AL — )/.test(lines[0]);
         const heading=headings.test(part);
         const section=document.createElement("section");section.className=citation?"answer-source":heading&&lines[0]==="Giới hạn"?"answer-warning":"answer-section";
         if(citation||heading){
@@ -88,8 +88,21 @@ function renderAnswer(node,content){
         }
         for(const line of lines){
             if(!line.trim())continue;
-            const row=document.createElement("p");row.className=line.startsWith("Vị trí dòng")?"answer-source-meta":line.startsWith("Trạng thái:")?"answer-source-status":"answer-line";
+            const row=document.createElement("p");row.className=(line.startsWith("Vị trí dòng")||(line.startsWith("Nguồn đối chiếu:")||line.startsWith("Nguồn tham chiếu:")))?"answer-source-meta":line.startsWith("Trạng thái:")?"answer-source-status":"answer-line";
             appendSafeText(row,line);section.append(row);
+        }
+        // Demo navigates to public locator metadata, not pending source excerpts.
+        const ref=part.match(/^Điều (\d+)(?:, khoản (\d+[a-z]?))?(?:, điểm ([a-zđ]))? — /u);
+        let demoLink="";
+        if(ref&&part.split("\n").some(line=>/^Nguồn đối chiếu: https:\/\/datafiles\.chinhphu\.vn\/cpp\/files\/vbpq\/2025\/9\/113-vbhn-vpqh\.pdf#page=\d+$/.test(line.trim()))){
+            const id="a"+ref[1]+(ref[2]?"-k"+ref[2]:"")+(ref[3]?"-p"+ref[3]:"");
+            demoLink="./review-demo.html?id="+encodeURIComponent(id);
+        }else if(/^Án lệ 09\/2016\/AL — /u.test(part)&&part.split("\n").some(line=>line.trim()==="Nguồn tham chiếu: https://www.toaan.gov.vn/webcenter/ShowProperty?nodeId=%2FUCMServer%2FTAND198960#page=5")){
+            demoLink="./review-demo.html?type=precedent";
+        }
+        if(demoLink){
+            const link=document.createElement("a");link.className="answer-source-meta";link.href=demoLink;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Mở màn hình rà soát (demo chỉ mục)";
+            section.append(link);
         }
         wrap.append(section);
     }
@@ -207,11 +220,12 @@ async function sendMessage(){
     const userMessage=addMessage(question,"user");userInput.value="";updateInput();
     const loadingMessage=addMessage("Đang phân loại câu hỏi và tìm căn cứ…","bot",true);
     try{
+        const request_id=crypto.randomUUID();
         const data=await requestAPI("/api/chat",{
             method:"POST",headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({question,conversationId:currentConversationId})
+            body:JSON.stringify({question,conversationId:currentConversationId,request_id})
         });
-        if(typeof data.answer!=="string")throw Error("Phản hồi không hợp lệ.");
+        if(typeof data.answer!=="string"||data.request_id!==request_id||data.structured_output?.request_id!==request_id)throw Error("Phản hồi không khớp mã yêu cầu.");
         currentConversationId=data.conversationId;chatTitle.textContent=data.title;
         finishBot(loadingMessage,data.answer);scrollBottom();await loadConversations();
     }catch(e){

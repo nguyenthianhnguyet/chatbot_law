@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rà soát nguồn (demo) · LAW AI V14</title>
+<link rel="stylesheet" href="review-demo.css?v=14">
+<script src="demo-data.js" defer></script><script src="review-demo.js?v=14" defer></script>
+<style>.related{display:grid;gap:8px;padding:0;list-style:none}.related a{display:block;padding:10px;border:1px solid #dce4dd;border-radius:9px;text-decoration:none;font-size:14px;font-weight:600}.related a:hover{background:#e4f2e9}.switch{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.switch a{border:1px solid #dce4dd;border-radius:9px;background:white;text-decoration:none;padding:9px 13px;font-size:14px}.switch a[aria-current=page]{background:#e4f2e9;border-color:#b7ddca}.steps{padding-left:20px;line-height:1.7;font-size:14px}.detail h3{font-size:16px;margin:18px 0 10px}.detail .context{margin:12px 0}.missing{font-size:13px;color:#60706a;line-height:1.6;padding-left:18px}.steps li{margin-bottom:8px}</style>
+</head>
+<body><header class="top"><a class="brand" href="./">⚖ LAW AI <span>V14 DEMO</span></a><a class="back" href="./">← Quay lại chatbot</a></header>
+<main class="shell">
+<nav class="switch" aria-label="Loại nguồn"><a id="lawTab" href="./review-demo.html">Điều luật</a><a id="precedentTab" href="./review-demo.html?type=precedent">Án lệ</a></nav>
+<div class="intro"><div><p class="eyebrow">Mô phỏng quy trình rà soát</p><h1 id="pageTitle">Rà soát chỉ mục điều luật</h1><p id="pageSubtitle">113/VBHN-VPQH · 36/2005/QH11</p></div><span class="pending">Demo · Chưa xác minh</span></div>
+<div class="notice"><strong>Đây là bản demo công khai.</strong> Chỉ hiển thị chỉ mục, trang nguồn và hướng đối chiếu. Bản trích nguyên văn, hồ sơ rà soát và ghi chú chỉ có trong phiên bản V14 chạy cục bộ. Không kết nối MongoDB, Lean 4 hoặc JEV.</div>
+<p id="status" class="status" role="status">Đang nạp chỉ mục mẫu…</p>
+<div id="lawWorkspace" class="workspace" hidden>
+<aside class="panel nav"><div class="nav-head"><h2>Danh sách điều</h2><p>16 điều · 30 khoản · 8 điểm</p></div><label for="search">Tìm số điều hoặc chủ đề</label><input id="search" type="search" placeholder="Ví dụ: 35 hoặc thanh toán"><div id="articles"></div></aside>
+<section class="panel detail"><label for="units">Tham chiếu cần rà soát</label><select id="units"></select><h2 id="heading"></h2><div class="source-row"><span id="pages"></span><a id="pdf" target="_blank" rel="noopener noreferrer">Mở PDF nguồn ↗</a></div>
+<p class="context">Đây là gợi ý đối chiếu của dự án, không phải nguyên văn điều luật.</p><div id="prompt" class="legal-text"></div><h3>Quy trình trên bản cục bộ</h3><ol class="steps"><li>Mở bản trích PDF đúng cấp Điều, Khoản hoặc Điểm.</li><li>Đối chiếu câu chữ với PDF nguồn, xem cả điều hoặc khoản cha.</li><li>Ghi chú và xuất hồ sơ JSON để người có trách nhiệm rà soát tiếp.</li></ol></section>
+</div>
+<div id="precedentWorkspace" class="workspace" hidden>
+<aside class="panel nav"><h2>Điều luật liên quan</h2><p>Chỉ mục tham chiếu đã có trong phạm vi V14.</p><ul id="related" class="related"></ul><h3 class="section-title">Chưa có trong kho</h3><ul class="missing"><li>Điều 307 Luật Thương mại.</li><li>Các quy định Bộ luật Dân sự 2005 nêu trong bản PDF tham khảo.</li></ul></aside>
+<section class="panel detail"><h2>Án lệ 09/2016/AL</h2><p id="precedentPrompt" class="legal-text"></p><div class="source-row"><a id="court" target="_blank" rel="noopener noreferrer">Tài liệu tham chiếu của Tòa án ↗</a><a id="official" target="_blank" rel="noopener noreferrer">Trang công bố cần xác minh ↗</a></div><h3>Các phần trong màn hình rà soát cục bộ</h3><ul class="steps"><li>Khái quát tình huống và giải pháp: 4 đoạn tham khảo, trang PDF 1.</li><li>Nội dung nhận định: 3 đoạn tham khảo, trang PDF 6.</li><li>Liên kết đến điều luật liên quan đã có trong kho.</li></ul><p class="context">Không công bố các đoạn trích chưa xác minh trong bản demo này.</p></section>
+</div>
+</main></body></html>

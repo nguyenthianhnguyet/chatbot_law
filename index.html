@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>LAW AI · Demo nghiên cứu V11</title>
-    <link rel="stylesheet" href="style.css?v=11.1">
+    <title>LAW AI · Demo nghiên cứu V14</title>
+    <link rel="stylesheet" href="style.css?v=14-review-demo">
 </head>
 <body>
     <button id="sidebarOverlay" class="sidebar-overlay" aria-label="Đóng menu" type="button" hidden></button>
     <aside class="sidebar" id="sidebar" aria-label="Điều hướng">
         <div class="brand">
             <div class="brand-emblem" aria-hidden="true">⚖</div>
-            <div class="brand-text"><strong>LAW<span>AI</span></strong><small>CHAT_BOX LAW · V11.1 DEMO</small></div>
+            <div class="brand-text"><strong>LAW<span>AI</span></strong><small>CHAT_BOX LAW · V14 DEMO</small></div>
             <button id="closeSidebar" class="icon-button close-sidebar" type="button" aria-label="Đóng menu">×</button>
         </div>
         <button id="newChat" class="new-chat" type="button"><span class="new-symbol" aria-hidden="true">+</span> Cuộc trò chuyện mới</button>
@@ -24,7 +24,8 @@
             <div id="history" class="history" aria-live="polite"><p class="empty-history">Đang tải lịch sử…</p></div>
         </div>
         <div class="sidebar-bottom">
-            <div class="demo-sources"><div class="source-label">Văn bản mẫu · nguồn tham chiếu</div><a href="https://vanban.chinhphu.vn/?docid=175351&pageid=27160" target="_blank" rel="noopener noreferrer">52/2014/QH13 <span>↗</span></a><a href="https://vanban.chinhphu.vn/?docid=214577&pageid=27160" target="_blank" rel="noopener noreferrer">81/2025/QH15 <span>↗</span></a></div>
+            <div class="demo-sources"><div class="source-label">Trình diễn rà soát</div><a href="./review-demo.html" target="_blank" rel="noopener noreferrer">Điều luật <span>↗</span></a><a href="./review-demo.html?type=precedent" target="_blank" rel="noopener noreferrer">Án lệ 09/2016/AL <span>↗</span></a></div>
+            <div class="demo-sources"><div class="source-label">Nguồn đối chiếu</div><a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=14765&amp;pageid=27160&amp;typegroupid=3" target="_blank" rel="noopener noreferrer">36/2005/QH11 <span>↗</span></a><a href="https://vanban.chinhphu.vn/?docid=215232&amp;pageid=27160" target="_blank" rel="noopener noreferrer">113/VBHN-VPQH <span>↗</span></a></div>
             <section class="system-status" aria-label="Trạng thái hệ thống">
                 <div class="status-heading"><span>Hệ thống</span><span id="connectionDot" class="status-dot" aria-hidden="true"></span></div>
                 <p id="backend">Tra cứu: Đang nạp mẫu…</p>
@@ -39,7 +40,7 @@
                 <button id="openSidebar" class="icon-button open-sidebar" type="button" aria-label="Mở menu" aria-controls="sidebar" aria-expanded="false"><span class="hamburger" aria-hidden="true"></span></button>
                 <div class="header-title">
                     <h1 id="chatTitle">CHAT_BOX LAW</h1>
-                    <p>Demo trực tuyến · dữ liệu mẫu</p>
+                    <p>Demo trực tuyến · chỉ mục mẫu</p>
                 </div>
             </div>
             <div class="header-actions">
@@ -52,24 +53,24 @@
                 <div class="welcome-top">
                     <div class="welcome-copy">
                         <div class="welcome-brand"><span class="welcome-mark" aria-hidden="true">⚖</span> CHAT_BOX LAW · Bản trình diễn</div>
-                        <h2>Bạn muốn <em>tra cứu</em><br class="desktop-break"> vấn đề gì?</h2>
-                        <p>Tra cứu Điều, Khoản, Điểm từ các trích đoạn mẫu của Luật 52/2014/QH13 và Luật 81/2025/QH15; kiểm tra phiên bản dự thảo theo ngày.</p>
+                        <h2>Bạn cần <em>nghiên cứu</em><br class="desktop-break"> hợp đồng nào?</h2>
+                        <p>Hướng tra cứu hợp đồng mua bán, giao nhận, thanh toán và vi phạm hợp đồng. Chỉ dữ liệu mẫu, không thay thế văn bản gốc.</p>
                     </div>
                     <div class="law-emblem" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="seal">⚖</span></div>
                 </div>
                 <div class="suggestions-heading">Bắt đầu với một chủ đề</div>
                 <div class="suggestions">
-                    <button class="suggestion" type="button" data-question="Tìm hiểu về ly hôn">
-                        <span class="topic-icon topic-family" aria-hidden="true">◇</span><span class="suggestion-text"><strong>Tìm hiểu về ly hôn</strong><small>Quyền và thủ tục liên quan</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
+                    <button class="suggestion" type="button" data-question="Bên mua đã nhận hàng nhưng chậm trả tiền. Tôi cần tra cứu gì?">
+                        <span class="topic-icon topic-family" aria-hidden="true">◷</span><span class="suggestion-text"><strong>Chậm thanh toán</strong><small>Hạn trả tiền và chứng từ</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
                     </button>
-                    <button class="suggestion" type="button" data-question="Quyền nuôi con">
-                        <span class="topic-icon topic-care" aria-hidden="true">♡</span><span class="suggestion-text"><strong>Quyền nuôi con</strong><small>Trách nhiệm của cha mẹ</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
+                    <button class="suggestion" type="button" data-question="Hợp đồng mua bán hàng hóa và chứng từ giao nhận">
+                        <span class="topic-icon topic-care" aria-hidden="true">▤</span><span class="suggestion-text"><strong>Giao nhận hàng hóa</strong><small>Điều khoản và hồ sơ</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
                     </button>
-                    <button class="suggestion" type="button" data-question="Phân chia tài sản khi ly hôn">
-                        <span class="topic-icon topic-property" aria-hidden="true">▤</span><span class="suggestion-text"><strong>Phân chia tài sản</strong><small>Tài sản chung và tài sản riêng</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
+                    <button class="suggestion" type="button" data-question="Vi phạm hợp đồng mua bán hàng hóa, cần đối chiếu khoản phạt">
+                        <span class="topic-icon topic-property" aria-hidden="true">◇</span><span class="suggestion-text"><strong>Vi phạm hợp đồng</strong><small>Điều khoản phạt và chứng cứ</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
                     </button>
-                    <button class="suggestion" type="button" data-question="Điều 123 khoản 3 của 52/2014/QH13 ngày 2025-07-01">
-                        <span class="topic-icon topic-time" aria-hidden="true">◷</span><span class="suggestion-text"><strong>Tra cứu theo thời gian</strong><small>Kiểm tra phiên bản dự thảo</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
+                    <button class="suggestion" type="button" data-question="Điều 55 của 36/2005/QH11">
+                        <span class="topic-icon topic-time" aria-hidden="true">↗</span><span class="suggestion-text"><strong>Tra cứu Điều 55</strong><small>Hướng đối chiếu văn bản</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
                     </button>
                 </div>
             </div>
@@ -79,17 +80,19 @@
                 <div id="feedback" class="feedback" role="status" hidden></div>
                 <form id="chatForm" class="input-box">
                     <label class="sr-only" for="userInput">Câu hỏi của bạn</label>
-                    <textarea id="userInput" placeholder="Nhập chủ đề hoặc mã văn bản cần tra cứu..." rows="1" maxlength="2000" required></textarea>
+                    <textarea id="userInput" placeholder="Nhập câu hỏi về hợp đồng thương mại…" rows="1" maxlength="2000" required></textarea>
                     <div class="composer-controls"><span class="keyboard-hint">Enter để gửi <span>·</span> Shift + Enter xuống dòng</span><span class="char-count" id="charCount">0/2000</span><button id="sendBtn" type="submit"><span class="send-label">Gửi</span><span class="send-arrow" aria-hidden="true">↑</span></button></div>
                 </form>
-                <p class="disclaimer"><span aria-hidden="true">ⓘ</span> Demo chỉ xử lý dữ liệu mẫu trên trình duyệt, không kết nối MongoDB. Không nhập thông tin riêng tư. Kết quả chưa xác minh pháp lý.</p>
+                <p class="disclaimer"><span aria-hidden="true">ⓘ</span> Demo chỉ xử lý chỉ mục mẫu trên trình duyệt; không kết nối MongoDB, Lean 4 hoặc JEV. Không nhập thông tin riêng tư. Kết quả chưa xác minh pháp lý.</p>
             </div>
         </footer>
     </main>
     <script src="demo-data.js"></script>
-    <script src="chat-policy.js"></script>
+    <script src="lang.js"></script>
+    <script src="crossbarMesh.js"></script>
+    <script src="reference.js"></script>
     <script src="demo-research.js"></script>
     <script src="demo-runtime.js"></script>
-    <script src="script.js?v=11.1-demo"></script>
+    <script src="script.js?v=14-review-demo"></script>
 </body>
 </html>
